@@ -4,7 +4,7 @@
   "description": "Base URL anchor fix",
   "author": "Thomas Jakobi <office@treehillstudio.com>",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "phpversion": "7.2",
   "modxversion": "2.8",
   "startYear": "2021",

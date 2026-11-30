@@ -20,8 +20,6 @@ class OnDocFormPrerender extends Plugin
             $jsUrl = $this->anchorsaway->getOption('jsUrl') . 'mgr/';
             $jsSourceUrl = $assetsUrl . '../../../source/js/mgr/';
 
-            $this->modx->controller->addLexiconTopic('anchorsaway:default');
-
             if ($this->anchorsaway->getOption('debug') && ($this->anchorsaway->getOption('assetsUrl') != MODX_ASSETS_URL . 'components/anchorsaway/')) {
                 $this->modx->controller->addJavascript($jsSourceUrl . 'anchorsaway.js?v=v' . $this->anchorsaway->version);
                 $this->modx->controller->addJavascript($jsSourceUrl . 'helper/combo.js?v=v' . $this->anchorsaway->version);
@@ -31,7 +29,10 @@ class OnDocFormPrerender extends Plugin
 
             /** @var modResource $resource */
             $resource = $this->modx->controller->resource;
-            $generateUrl = $resource->getProperty('generate_url', 'anchorsaway', true);
+            // The unsaved form value is set as resource field, when the form is reloaded (e.g. after a template change)
+            $generateUrl = $resource->get('generate_url') ?? $resource->getProperty('generate_url', 'anchorsaway', '1');
+            // Normalize the value, since it is inserted into the script below
+            $generateUrl = in_array($generateUrl, ['true', true, '1', 1], true) ? '1' : '0';
 
             $this->modx->controller->addHtml(<<<HTML
 <script type="text/javascript">

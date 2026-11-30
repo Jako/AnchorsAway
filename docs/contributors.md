@@ -5,11 +5,11 @@ The plugin bases on the code of OpenGeek in the old MODX Forums:
 
 Many thanks to all who contributed, whether by creating pull requests, submitting bug reports, or donating.
 
-## Donate
+!!! donate "Donate"
 
-If AnchorsAway is useful for you and you want to support its further development,
-you can make a donation via:
+    If AnchorsAway is useful for you and you want to support its further development,
+    you can make a donation via:
 
-- [GitHub Sponsors](https://github.com/sponsors/Jako)
-- [Open Collective](https://opencollective.com/treehillstudio)
-- [Ko-fi](https://ko-fi.com/treehillstudio)
+    [:simple-githubsponsors: GitHub Sponsors](https://github.com/sponsors/Jako){ .md-button }
+    [:simple-opencollective: Open Collective](https://opencollective.com/treehillstudio){ .md-button }
+    [:simple-kofi: Ko-fi](https://ko-fi.com/treehillstudio){ .md-button }
